@@ -39,6 +39,15 @@ svg path{fill:none;stroke:#0000ee;stroke-width:1.7;transition:opacity .2s}
 <button id="reset" type="button">Reset view</button>
 </nav>
 <p id="note" role="status">Loading the Earth…</p>
-<script type="module" src="globe.js"></script>
+<script type="module">
+// The website host lets browsers reuse globe.js for some minutes without asking. Ask first, so a reload always shows the latest globe.
+await fetch("globe.js", { cache: "no-cache" }).then((r) => r.text()).catch(() => {});
+import("./globe.js").catch((e) => {
+  console.error(e);
+  const note = document.getElementById("note");
+  note.textContent = "The globe did not load. Reload the page to try again.";
+  note.className = "bad";
+});
+</script>
 </body>
 </html>
