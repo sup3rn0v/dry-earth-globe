@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dry Earth globe</title>
+<meta name="claude:search" content="A 3D globe of the Earth with all water, ice and plants removed, in one sand colour on a black background. Drag to turn it and scroll or pinch to zoom. Mountains, trenches and undersea ridges are shown at true scale from real heights, gaining detail as you zoom, with no coastlines drawn. One button shows or hides country outlines in blue, another resets the view. Also: bare planet, waterless Earth, relief globe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;overflow:hidden}
+body{color:#b9a88c;font:14px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:1px solid #6d5f49;outline-offset:-6px}
+p{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:7px 13px;border-radius:7px;background:rgba(10,8,5,.72);text-align:center;pointer-events:none;transition:opacity .8s}
+p.off{opacity:0}
+p.bad{opacity:1;font-size:16px;color:#f0dcb8}
+nav{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:14px;display:flex;gap:8px}
+button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 15px;font:inherit;color:#ecd6b0;background:rgba(10,8,5,.78);border:1px solid #5d5039;border-radius:7px;cursor:pointer}
+button:hover{background:#231c12;border-color:#8d7a58}
+button:active{background:#33291a}
+button:focus-visible{outline:2px solid #8fa4ff;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+svg{width:26px;height:17px;border-radius:3px;background:#d9b080;display:block}
+svg path{fill:none;stroke:#0000ee;stroke-width:1.7;transition:opacity .2s}
+[aria-pressed=true] svg path{opacity:0} /* the picture shows what a press will give, not what is on now */
+[aria-pressed=true]{border-color:#c9ab78;background:#2a2114}
+@media(prefers-reduced-motion:reduce){p{transition:none}}
+</style>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="globe" tabindex="0" role="img" aria-label="The Earth without water, ice or plants, as a globe of bare sand lit by a low sun. Drag or use the arrow keys to turn it; scroll or use plus and minus to zoom."></canvas>
+<nav aria-label="Globe controls">
+<button id="borders" type="button" aria-pressed="false" disabled><svg viewBox="0 0 26 17" aria-hidden="true"><path d="M-1 11 4 9.500 7 12 11 8 10 4.500 14-1M11 8 16 9.500 18 7 22 8.500 27 5M16 9.500 15 13 17.500 18"/></svg>Country outlines</button>
+<button id="reset" type="button">Reset view</button>
+</nav>
+<p id="note" role="status">Loading the Earth…</p>
+<script type="module" src="globe.js"></script>
+</body>
+</html>
