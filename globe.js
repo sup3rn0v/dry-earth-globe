@@ -21,6 +21,7 @@ const LEVELS = [{ n: 3072, across: 4 }, { n: 6144, across: 8 }];
 
 const canvas = document.getElementById("globe");
 const note = document.getElementById("note");
+let caption = "";                         // the resting line at the bottom, once everything has loaded
 const fail = (text) => { note.textContent = text; note.className = "bad"; };
 const solved = () => { if (note.className === "bad") note.className = "off"; };
 const touch = matchMedia("(pointer:coarse)").matches;
@@ -279,6 +280,10 @@ async function start() {
 
   // ---- Reset: fly back to the opening view ----
   document.getElementById("reset").addEventListener("click", () => {
+    if (note.className !== "bad") {       // the bottom line comes back too, unless a warning is showing
+      if (caption) note.textContent = caption;
+      note.className = "";
+    }
     const from = new THREE.Spherical().setFromVector3(camera.position);
     const to = new THREE.Spherical().setFromVector3(onGlobe(START.lat, START.lon).multiplyScalar(fitted));
     const turn = ((to.theta - from.theta + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;   // the short way round
@@ -530,7 +535,8 @@ async function start() {
   try {
     let got = 0;
     await loadGlobe(BASE, (b) => { got += b; if (note.className !== "off") note.textContent = `Sharpening… ${(got / 1e6).toFixed(0)} of 10 MB`; });
-    note.textContent = `Drag to turn, ${touch ? "pinch" : "scroll"} to zoom. Real heights, not stretched: NOAA ETOPO 2022.`;
+    caption = `Drag to turn, ${touch ? "pinch" : "scroll"} to zoom. Real heights, not stretched: NOAA ETOPO 2022. By\u00a0Rodrigo\u00a0Estrada\u00a0Gil.`;
+    if (note.className !== "bad") note.textContent = caption;
     pieces.open();
   } catch (e) {
     console.error(e);
