@@ -535,7 +535,7 @@ async function start() {
   try {
     let got = 0;
     await loadGlobe(BASE, (b) => { got += b; if (note.className !== "off") note.textContent = `Sharpening… ${(got / 1e6).toFixed(0)} of 10 MB`; });
-    caption = `Drag to turn, ${touch ? "pinch" : "scroll"} to zoom. Real heights, not stretched: NOAA ETOPO 2022. By\u00a0Rodrigo\u00a0Estrada\u00a0Gil.`;
+    caption = `Drag to turn, ${touch ? "pinch" : "scroll"} to zoom. Real heights, not stretched: NOAA ETOPO 2022. By\u00a0Rodrigo\u00a0Estrada\u00a0Gil,\u00a02026.`;
     if (note.className !== "bad") note.textContent = caption;
     pieces.open();
   } catch (e) {
